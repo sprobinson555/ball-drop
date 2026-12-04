@@ -34,11 +34,9 @@ func _process(delta: float) -> void:
 	if is_dragging:
 		var parent_centered_mouse_position = get_global_mouse_position() - position
 		var closest_path_point = $Path2D.curve.get_closest_point(parent_centered_mouse_position)
-		#print("rel_mouse_pos = " , parent_centered_mouse_position, ", closest path point = ", closest_path_point, ", drag offset = ", drag_offset)
 		var new_position = closest_path_point + drag_offset
 		$Sprite2D.position = new_position
 		$CollisionShape2D.position = new_position
-		print("new position = ", $CollisionShape2D.position)
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -46,10 +44,8 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			is_dragging = true;
 			var parent_centered_mouse_position = get_global_mouse_position() - position
 			var closest_path_point = $Path2D.curve.get_closest_point(parent_centered_mouse_position)
-			print("closest path point = ", closest_path_point)
 			var draggable_position = $CollisionShape2D.position
 			drag_offset = draggable_position - closest_path_point
-			print("drag offset = ", drag_offset)
 		else:
 			is_dragging = false;
 
