@@ -14,9 +14,8 @@ Ball = ExtResource("2")
 
 [node name="SlidingWall3" parent="WallContainer" unique_id=1135349898 instance=ExtResource("5_fos0i")]
 position = Vector2(933, 488)
-input_pickable = true
-start_point = Vector2(-250, 250)
-end_point = Vector2(250, -250)
+start_point = Vector2(-125, 125)
+end_point = Vector2(125, -125)
 
 [node name="Wall" parent="WallContainer" unique_id=457797070 instance=ExtResource("3_cm0pq")]
 position = Vector2(300, 550)
@@ -36,12 +35,15 @@ position = Vector2(308, 287)
 
 [node name="SlidingWall" parent="WallContainer" unique_id=1140193762 instance=ExtResource("5_fos0i")]
 position = Vector2(886, 746)
-input_pickable = true
-start_point = Vector2(-400, 0)
-end_point = Vector2(400, 0)
+start_point = Vector2(-200, 0)
+end_point = Vector2(200, 0)
 
-[node name="SlidingWall2" parent="WallContainer" unique_id=964395433 instance=ExtResource("5_fos0i")]
-position = Vector2(1228, 659)
-input_pickable = true
-start_point = Vector2(0, 200)
-end_point = Vector2(0, -200)
+[node name="SlidingWall4" parent="WallContainer" unique_id=112104893 instance=ExtResource("5_fos0i")]
+position = Vector2(886, 827)
+start_point = Vector2(200, 0)
+end_point = Vector2(-200, 0)
+
+[node name="SlidingWall2" parent="WallContainer" unique_id=2139555310 instance=ExtResource("5_fos0i")]
+position = Vector2(1328, 602)
+start_point = Vector2(0, -100)
+end_point = Vector2(0, 100)
