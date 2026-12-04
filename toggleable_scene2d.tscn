@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ds82njmekeyyw"]
+
+[ext_resource type="Script" uid="uid://dfwuwaouekjom" path="res://toggleable_scene2d.gd" id="1_qhd7d"]
+
+[node name="ToggleableScene" type="Node2D" unique_id=1324132674]
+process_mode = 4
+visible = false
+script = ExtResource("1_qhd7d")
+disabled = true

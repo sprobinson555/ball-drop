@@ -3,51 +3,70 @@
 [ext_resource type="Script" uid="uid://bml21q6iedb32" path="res://Main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dm5jrnxmxnuof" path="res://Ball.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://bc85dq35xxviu" path="res://walls/wall.tscn" id="3_cm0pq"]
+[ext_resource type="Script" uid="uid://dfwuwaouekjom" path="res://toggleable_scene2d.gd" id="3_lgr22"]
 [ext_resource type="PackedScene" uid="uid://dh0lml0ijbd0j" path="res://walls/bouncy_wall.tscn" id="4_fos0i"]
 [ext_resource type="PackedScene" uid="uid://dp005hmfpml" path="res://walls/sliding_wall.tscn" id="5_fos0i"]
 [ext_resource type="PackedScene" uid="uid://bhuq6mieobjgp" path="res://walls/rotating_wall.tscn" id="6_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://ds82njmekeyyw" path="res://toggleable_scene2d.tscn" id="8_trn2v"]
 
 [node name="Main" type="Node" unique_id=46220535]
 script = ExtResource("1")
 Ball = ExtResource("2")
 
-[node name="WallContainer" type="Node" parent="." unique_id=468328355]
+[node name="WallSandbox" type="Node2D" parent="." unique_id=891752136]
+process_mode = 4
+visible = false
+script = ExtResource("3_lgr22")
+disabled = true
 
-[node name="SlidingWall3" parent="WallContainer" unique_id=1135349898 instance=ExtResource("5_fos0i")]
+[node name="SlidingWall3" parent="WallSandbox" unique_id=1135349898 instance=ExtResource("5_fos0i")]
 position = Vector2(933, 488)
 start_point = Vector2(-125, 125)
 end_point = Vector2(125, -125)
 
-[node name="Wall" parent="WallContainer" unique_id=457797070 instance=ExtResource("3_cm0pq")]
+[node name="Wall" parent="WallSandbox" unique_id=457797070 instance=ExtResource("3_cm0pq")]
 position = Vector2(300, 550)
 
-[node name="Wall2" parent="WallContainer" unique_id=703385379 instance=ExtResource("3_cm0pq")]
+[node name="Wall2" parent="WallSandbox" unique_id=703385379 instance=ExtResource("3_cm0pq")]
 position = Vector2(155, 457)
 rotation = 0.84156585
 
-[node name="BouncyWall" parent="WallContainer" unique_id=566728033 instance=ExtResource("4_fos0i")]
+[node name="BouncyWall" parent="WallSandbox" unique_id=566728033 instance=ExtResource("4_fos0i")]
 position = Vector2(500, 550)
 
-[node name="Ball" parent="WallContainer" unique_id=2003439659 instance=ExtResource("2")]
+[node name="Ball" parent="WallSandbox" unique_id=2003439659 instance=ExtResource("2")]
 position = Vector2(208, 285)
 
-[node name="Ball2" parent="WallContainer" unique_id=1837953132 instance=ExtResource("2")]
+[node name="Ball2" parent="WallSandbox" unique_id=1837953132 instance=ExtResource("2")]
 position = Vector2(308, 287)
 
-[node name="SlidingWall" parent="WallContainer" unique_id=1140193762 instance=ExtResource("5_fos0i")]
+[node name="SlidingWall" parent="WallSandbox" unique_id=1140193762 instance=ExtResource("5_fos0i")]
 position = Vector2(886, 746)
 start_point = Vector2(-200, 0)
 end_point = Vector2(200, 0)
 
-[node name="SlidingWall4" parent="WallContainer" unique_id=112104893 instance=ExtResource("5_fos0i")]
+[node name="SlidingWall4" parent="WallSandbox" unique_id=112104893 instance=ExtResource("5_fos0i")]
 position = Vector2(886, 827)
 start_point = Vector2(200, 0)
 end_point = Vector2(-200, 0)
 
-[node name="SlidingWall2" parent="WallContainer" unique_id=2139555310 instance=ExtResource("5_fos0i")]
+[node name="SlidingWall2" parent="WallSandbox" unique_id=2139555310 instance=ExtResource("5_fos0i")]
 position = Vector2(1328, 602)
 start_point = Vector2(0, -100)
 end_point = Vector2(0, 100)
 
-[node name="RotatingWall" parent="WallContainer" unique_id=1365402313 instance=ExtResource("6_3dxm6")]
+[node name="RotatingWall" parent="WallSandbox" unique_id=1365402313 instance=ExtResource("6_3dxm6")]
 position = Vector2(1207, 238)
+
+[node name="LevelSelect" parent="." unique_id=1324132674 instance=ExtResource("8_trn2v")]
+process_mode = 3
+visible = true
+disabled = false
+
+[node name="Level1Button" type="Button" parent="LevelSelect" unique_id=925401354]
+offset_left = 76.0
+offset_top = 72.0
+offset_right = 217.0
+offset_bottom = 117.0
+
+[connection signal="pressed" from="LevelSelect/Level1Button" to="WallSandbox" method="_on_toggle_signal_received"]
