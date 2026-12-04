@@ -13,9 +13,9 @@ func _process(delta: float) -> void:
 		var parent_centered_mouse_position = get_global_mouse_position() - position
 		var closest_path_point = $Path2D.curve.get_closest_point(parent_centered_mouse_position)
 		var new_rotation = closest_path_point.angle() - rotation_offset
-		rotation_offset = rotation_offset * 0.9
+		# rotation_offset = rotation_offset * 0.9
 		$Sprite2D.rotation = new_rotation
-		$CollisionShape2D.rotation = new_rotation
+		$CollisionShape2D.rotation = new_rotation + PI/2
 		
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -25,7 +25,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			var parent_centered_mouse_position = get_global_mouse_position() - position
 			var closest_path_point = $Path2D.curve.get_closest_point(parent_centered_mouse_position)
 			var mouse_rotation = closest_path_point.angle()
-			rotation_offset = mouse_rotation - $CollisionShape2D.rotation
+			rotation_offset = mouse_rotation - $Sprite2D.rotation
 
 
 func _input(event: InputEvent) -> void:
