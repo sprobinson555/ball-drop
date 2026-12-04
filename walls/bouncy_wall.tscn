@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dh0lml0ijbd0j"]
+
+[ext_resource type="Script" uid="uid://b23kv0hx5g375" path="res://walls/wall_bouncy.gd" id="1_d4gg1"]
+[ext_resource type="Texture2D" uid="uid://dkq1swbmmxmbq" path="res://assets/Bouncy Platform Long.png" id="2_rvjah"]
+
+[sub_resource type="PhysicsMaterial" id="1"]
+bounce = 0.5
+
+[sub_resource type="CapsuleShape2D" id="2"]
+radius = 29.0
+height = 310.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ufunr"]
+radius = 32.0
+height = 315.0
+
+[node name="BouncyWall" type="StaticBody2D" unique_id=566728033]
+modulate = Color(0, 0.93333334, 0, 1)
+scale = Vector2(0.5, 0.5)
+collision_mask = 0
+physics_material_override = SubResource("1")
+script = ExtResource("1_d4gg1")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=357709846]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=204578837]
+texture = ExtResource("2_rvjah")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1177575069]
+scale = Vector2(1.05, 1.05)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1096629114]
+visible = false
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ufunr")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

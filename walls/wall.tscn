@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bc85dq35xxviu"]
+
+[ext_resource type="Script" uid="uid://vpshrhoexihk" path="res://walls/wall.gd" id="1_y4f30"]
+[ext_resource type="Texture2D" uid="uid://dkq1swbmmxmbq" path="res://assets/Bouncy Platform Long.png" id="2_iuee5"]
+
+[sub_resource type="PhysicsMaterial" id="1"]
+bounce = 0.5
+
+[sub_resource type="CapsuleShape2D" id="2"]
+radius = 29.0
+height = 310.0
+
+[node name="Wall" type="StaticBody2D" unique_id=457797070]
+scale = Vector2(0.5, 0.5)
+collision_mask = 0
+physics_material_override = SubResource("1")
+script = ExtResource("1_y4f30")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=64170521]
+texture = ExtResource("2_iuee5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1728925399]
+rotation = 1.5708
+shape = SubResource("2")
