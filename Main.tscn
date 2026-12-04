@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bc85dq35xxviu" path="res://walls/wall.tscn" id="3_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://dh0lml0ijbd0j" path="res://walls/bouncy_wall.tscn" id="4_fos0i"]
 [ext_resource type="PackedScene" uid="uid://dp005hmfpml" path="res://walls/sliding_wall.tscn" id="5_fos0i"]
+[ext_resource type="PackedScene" uid="uid://bhuq6mieobjgp" path="res://walls/rotating_wall.tscn" id="6_3dxm6"]
 
 [node name="Main" type="Node" unique_id=46220535]
 script = ExtResource("1")
@@ -47,3 +48,6 @@ end_point = Vector2(-200, 0)
 position = Vector2(1328, 602)
 start_point = Vector2(0, -100)
 end_point = Vector2(0, 100)
+
+[node name="RotatingWall" parent="WallContainer" unique_id=1365402313 instance=ExtResource("6_3dxm6")]
+position = Vector2(1207, 238)

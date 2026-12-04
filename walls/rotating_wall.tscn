@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bhuq6mieobjgp"]
+
+[ext_resource type="Script" uid="uid://ddtu7knbmva5v" path="res://walls/rotating_wall.gd" id="1_ri78g"]
+[ext_resource type="Texture2D" uid="uid://dkq1swbmmxmbq" path="res://assets/Bouncy Platform Long.png" id="2_nl3p1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cmb6o"]
+bounce = 0.5
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gta10"]
+radius = 15.0
+height = 155.0
+
+[sub_resource type="Curve2D" id="Curve2D_ri78g"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 50, 0, 50, 0, 0, 0, 0, 50, 0, 50, 0, 0, -50, 0, -50, 0, 0, 0, 0, -50, 0, -50, 0, 0, 50, 0)
+}
+point_count = 5
+
+[node name="RotatingWall" type="AnimatableBody2D" unique_id=1140193762]
+collision_mask = 0
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_cmb6o")
+script = ExtResource("1_ri78g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=35029263]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_nl3p1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2071810331]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_gta10")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1081378448]
+show_behind_parent = true
+color = Color(0.5106012, 0.5106013, 0.5106012, 1)
+polygon = PackedVector2Array(0, 50, 13, 48, 25, 43, 35, 35, 43, 25, 48, 13, 50, 0, 48, -13, 43, -25, 35, -35, 25, -43, 13, -48, 0, -50, -13, -48, -25, -43, -35, -35, -43, -25, -48, -13, -50, 0, -48, 13, -43, 25, -35, 35, -25, 43, -13, 48)
+uv = PackedVector2Array(-148.00034, 4.6666718, -107.33368, -38, 53.333008, -4, -36.000336, 50, -114.000336, 62)
+
+[node name="Path2D" type="Path2D" parent="." unique_id=992095675]
+curve = SubResource("Curve2D_ri78g")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
